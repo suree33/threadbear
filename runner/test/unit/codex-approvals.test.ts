@@ -22,11 +22,6 @@ import { remoteCardShowsAll } from '../../src/tools.ts';
 import type { QuestionAnswer, QuestionRequest, ToolApprovalAnswer, ToolApprovalRequest } from '../../src/adapters/types.ts';
 import type { CommandExecutionRequestApprovalParams } from '../../src/adapters/codex/types.ts';
 
-// The rules here cover only the system's own programs, so this file's PATH
-// finds those first: a Mac with GNU coreutils ahead of /usr/bin (Nix,
-// Homebrew) would otherwise find a `touch` no rule may cover.
-process.env.PATH = `/usr/bin:/bin:/usr/sbin:/sbin:${process.env.PATH ?? ''}`;
-
 // ---- Parsing commands
 
 test('the zsh wrapper is stripped and plain commands split into words', () => {

@@ -135,7 +135,7 @@ while :; do
   [[ -d "$HOME/Applications/Threadbear.app" ]] || continue
   T=$(ls -t "$PROJECT_DIR"/*.jsonl 2>/dev/null | head -1)
   [[ -n "$T" ]] || continue
-  AGE=$(( NOW - $(/usr/bin/stat -f %m "$T") ))
+  AGE=$(( NOW - $(stat -f %m "$T") ))
   # The transcript ends in bookkeeping lines, so it's the last assistant
   # message that says whether the agent has finished its turn.
   if (( AGE > 90 )) && grep '"type":"assistant"' "$T" | tail -1 | grep -q '"stop_reason": *"end_turn"'; then
