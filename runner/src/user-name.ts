@@ -10,13 +10,13 @@ export function firstName(fullName: string): string | undefined {
   return fullName.trim().split(/\s+/)[0] || undefined;
 }
 
-// macOS: `id -F`, which is the login name when the account has no full
+// macOS: `/usr/bin/id -F` (not GNU id, from a coreutils first on PATH), which is the login name when the account has no full
 // name. Linux has no `id -F`: the full name is the first comma-separated
 // part of the passwd entry's comment (what `chfn` sets), falling back to
 // the login name the same way.
 function accountName(): string | undefined {
   try {
-    if (process.platform === 'darwin') return firstName(execFileSync('id', ['-F'], { encoding: 'utf8', timeout: 2000 }));
+    if (process.platform === 'darwin') return firstName(execFileSync('/usr/bin/id', ['-F'], { encoding: 'utf8', timeout: 2000 }));
     const user = os.userInfo().username;
     let gecos = '';
     try {

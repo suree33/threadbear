@@ -360,7 +360,7 @@ alive_stdin 7 || { echo "Couldn't make the pipe that tells a check host this che
 # name in a shared folder like /tmp can be taken by another account first).
 MY_UID="$(id -u)"
 owner_mode() {
-  if [ "$(uname -s)" = Darwin ]; then stat -f '%u %Lp' "$1" 2>/dev/null; else stat -c '%u %a' "$1" 2>/dev/null; fi
+  if [ "$(uname -s)" = Darwin ]; then /usr/bin/stat -f '%u %Lp' "$1" 2>/dev/null; else stat -c '%u %a' "$1" 2>/dev/null; fi
 }
 private_dir() {
   [ -e "$1" ] || [ -L "$1" ] || mkdir -m 700 "$1" 2>/dev/null
